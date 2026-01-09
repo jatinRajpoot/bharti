@@ -1,0 +1,390 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Bharti | Professional Landing</title>
+	<style>
+		:root {
+			--bg: #0f172a;
+			--panel: #111827;
+			--accent: #f97316;
+			--accent-2: #38bdf8;
+			--text: #e5e7eb;
+			--muted: #9ca3af;
+			--card: #0b1222;
+			--border: rgba(255, 255, 255, 0.08);
+			--shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Manrope", "DM Sans", "Space Grotesk", system-ui, -apple-system, sans-serif;
+			background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.14), transparent 30%),
+									radial-gradient(circle at 80% 0%, rgba(249, 115, 22, 0.18), transparent 30%),
+									var(--bg);
+			color: var(--text);
+			min-height: 100vh;
+		}
+
+		header {
+			position: sticky;
+			top: 0;
+			backdrop-filter: blur(16px);
+			background: rgba(15, 23, 42, 0.75);
+			border-bottom: 1px solid var(--border);
+			z-index: 10;
+		}
+
+		nav {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 18px 22px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.brand {
+			display: flex;
+			gap: 12px;
+			align-items: center;
+			font-weight: 700;
+			letter-spacing: 0.04em;
+		}
+
+		.badge {
+			background: linear-gradient(120deg, var(--accent), var(--accent-2));
+			width: 34px;
+			height: 34px;
+			border-radius: 10px;
+			display: grid;
+			place-items: center;
+			color: #0b1020;
+			font-weight: 800;
+			box-shadow: var(--shadow);
+		}
+
+		.nav-actions a {
+			color: var(--text);
+			text-decoration: none;
+			margin-left: 18px;
+			padding: 10px 14px;
+			border-radius: 12px;
+			border: 1px solid transparent;
+			transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+		}
+
+		.nav-actions a:hover {
+			border-color: var(--border);
+			transform: translateY(-2px);
+		}
+
+		.cta {
+			background: linear-gradient(135deg, var(--accent), var(--accent-2));
+			color: #0b1020 !important;
+			font-weight: 700;
+			box-shadow: var(--shadow);
+		}
+
+		main {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 48px 22px 72px;
+		}
+
+		.hero {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+			gap: 32px;
+			align-items: center;
+			padding: 32px;
+			background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(249, 115, 22, 0.10));
+			border: 1px solid var(--border);
+			border-radius: 24px;
+			box-shadow: var(--shadow);
+		}
+
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 10px 14px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.06);
+			border: 1px solid var(--border);
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
+		.hero h1 {
+			font-size: clamp(2.2rem, 3vw, 2.8rem);
+			margin: 16px 0 10px;
+			line-height: 1.2;
+		}
+
+		.hero p {
+			color: var(--muted);
+			margin: 10px 0 20px;
+			font-size: 1.05rem;
+			line-height: 1.6;
+		}
+
+		.hero-actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+		}
+
+		.hero-actions a {
+			text-decoration: none;
+			padding: 12px 16px;
+			border-radius: 12px;
+			border: 1px solid var(--border);
+			color: var(--text);
+			transition: transform 180ms ease, border-color 180ms ease;
+		}
+
+		.hero-actions a:hover {
+			transform: translateY(-2px);
+			border-color: rgba(249, 115, 22, 0.5);
+		}
+
+		.pill {
+			background: rgba(56, 189, 248, 0.16);
+			border-color: rgba(56, 189, 248, 0.5);
+			color: #e0f2fe;
+		}
+
+		.stats {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 18px;
+			margin-top: 16px;
+		}
+
+		.stat {
+			padding: 16px;
+			border-radius: 16px;
+			background: var(--card);
+			border: 1px solid var(--border);
+		}
+
+		.stat strong {
+			display: block;
+			font-size: 1.6rem;
+			margin-bottom: 6px;
+		}
+
+		.section-title {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin: 46px 0 18px;
+			font-size: 1.35rem;
+			letter-spacing: 0.01em;
+		}
+
+		.divider {
+			flex: 1;
+			height: 1px;
+			background: var(--border);
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			gap: 18px;
+		}
+
+		.card {
+			background: var(--panel);
+			border: 1px solid var(--border);
+			border-radius: 18px;
+			padding: 18px;
+			box-shadow: var(--shadow);
+			transition: transform 200ms ease, border-color 200ms ease;
+		}
+
+		.card:hover {
+			transform: translateY(-4px);
+			border-color: rgba(249, 115, 22, 0.3);
+		}
+
+		.card h3 {
+			margin: 8px 0 6px;
+		}
+
+		.card p {
+			margin: 0;
+			color: var(--muted);
+			line-height: 1.5;
+		}
+
+		.tag {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 8px 10px;
+			border-radius: 12px;
+			background: rgba(255, 255, 255, 0.04);
+			color: var(--muted);
+			font-size: 0.9rem;
+		}
+
+		.timeline {
+			display: grid;
+			gap: 12px;
+			margin-top: 12px;
+		}
+
+		.timeline-item {
+			padding: 12px 14px;
+			border-radius: 12px;
+			background: rgba(255, 255, 255, 0.03);
+			border: 1px solid var(--border);
+		}
+
+		footer {
+			margin: 48px 0 12px;
+			text-align: center;
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
+		@media (max-width: 640px) {
+			nav {
+				padding: 14px 16px;
+			}
+
+			.hero {
+				padding: 22px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<nav>
+			<div class="brand">
+				<div class="badge">B</div>
+				<div>Bharti</div>
+			</div>
+			<div class="nav-actions">
+				<a href="#services">Services</a>
+				<a href="#work">Work</a>
+				<a class="cta" href="#contact">Get in touch</a>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero">
+			<div>
+				<span class="eyebrow">Modern websites, sharp delivery</span>
+				<h1>Building polished digital experiences with clarity and speed.</h1>
+				<p>
+					From landing pages to full product sites, Bharti delivers clean, responsive, and brand-aligned web experiences.
+					Tight collaboration, thoughtful design, and reliable execution—every time.
+				</p>
+				<div class="hero-actions">
+					<a class="pill" href="#work">See recent work</a>
+					<a href="#contact">Schedule a call</a>
+				</div>
+				<div class="stats">
+					<div class="stat">
+						<strong>50+</strong>
+						Projects shipped with on-time delivery.
+					</div>
+					<div class="stat">
+						<strong>98%</strong>
+						Client satisfaction across engagements.
+					</div>
+					<div class="stat">
+						<strong>24h</strong>
+						Typical response window for support.
+					</div>
+				</div>
+			</div>
+			<div class="card" style="height:100%;">
+				<div class="tag">Launch-ready blueprint</div>
+				<h3>What you get</h3>
+				<p>
+					A streamlined plan covering architecture, visual language, content, QA, and deployment so you can launch with confidence.
+				</p>
+				<div class="timeline">
+					<div class="timeline-item"><strong>01.</strong> Discovery session to align goals.</div>
+					<div class="timeline-item"><strong>02.</strong> Wireframes, content, and brand accents.</div>
+					<div class="timeline-item"><strong>03.</strong> Build, polish, and ship to production.</div>
+				</div>
+			</div>
+		</section>
+
+		<div class="section-title" id="services">
+			<span>Services</span>
+			<div class="divider"></div>
+		</div>
+		<div class="grid">
+			<article class="card">
+				<div class="tag">Brand-first</div>
+				<h3>Landing pages</h3>
+				<p>High-converting, responsive landings built with purposeful typography, calibrated color, and crisp copy hierarchy.</p>
+			</article>
+			<article class="card">
+				<div class="tag">End-to-end</div>
+				<h3>Product sites</h3>
+				<p>Multi-page marketing sites with component systems, animation, accessibility, and analytics baked in.</p>
+			</article>
+			<article class="card">
+				<div class="tag">Ship & iterate</div>
+				<h3>Site refresh</h3>
+				<p>Modernize existing properties with refined layout, performance tuning, and content re-alignment.</p>
+			</article>
+		</div>
+
+		<div class="section-title" id="work">
+			<span>Selected work</span>
+			<div class="divider"></div>
+		</div>
+		<div class="grid">
+			<article class="card">
+				<div class="tag">SaaS</div>
+				<h3>Analytics launch</h3>
+				<p>Crafted a bold hero narrative, interactive product visuals, and clear pricing flow that lifted trial signups.</p>
+			</article>
+			<article class="card">
+				<div class="tag">Fintech</div>
+				<h3>Investor portal</h3>
+				<p>Redesigned portal experience with focused information density, secure onboarding, and concise storytelling.</p>
+			</article>
+			<article class="card">
+				<div class="tag">Commerce</div>
+				<h3>Brand refresh</h3>
+				<p>Introduced expressive visuals, modular product highlights, and performance optimizations for mobile shoppers.</p>
+			</article>
+		</div>
+
+		<div class="section-title" id="contact">
+			<span>Contact</span>
+			<div class="divider"></div>
+		</div>
+		<section class="card">
+			<h3>Let’s build something great</h3>
+			<p>Share your goals and timelines—expect a thoughtful reply within one business day.</p>
+			<div class="hero-actions" style="margin-top:14px;">
+				<a class="pill" href="mailto:hello@example.com">Email</a>
+				<a href="https://cal.com" target="_blank" rel="noreferrer">Book a call</a>
+			</div>
+		</section>
+
+		<footer>
+			© 2026 Bharti. Crafted with care.
+		</footer>
+	</main>
+</body>
+</html>
